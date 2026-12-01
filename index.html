@@ -238,35 +238,12 @@
           <div class="profile-grid">
             <div class="card-surface reveal">
               <h3 style="font-size:1.15rem; font-weight:800;">Professional Experience</h3>
-              <div class="timeline-list">
-                <div class="timeline-item" id="currentCompanyExp"></div>
-                <div class="timeline-item">
-                  <h4>Business Analyst &amp; IT Transformation Specialist</h4>
-                  <div class="timeline-meta">5 Years Experience · 20+ Enterprise Clients (US, UK, UAE &amp; India)</div>
-                  <p>
-                    Led end-to-end requirements engineering, PMO governance, ERP/SaaS integrations, and RPA workflow automation for retail, supply chain, and financial services clients.
-                  </p>
-                </div>
-                <div class="timeline-item">
-                  <h4>PMO Governance &amp; Cross-Functional Delivery</h4>
-                  <div class="timeline-meta">Agile, Hybrid &amp; Enterprise Rollouts</div>
-                  <p>
-                    Partnered with senior stakeholders, product owners, and engineering teams to align roadmaps, manage RAID logs, standardize SOPs, and accelerate time-to-value.
-                  </p>
-                </div>
-              </div>
+              <div class="timeline-list" id="experienceList"></div>
             </div>
 
             <div class="card-surface reveal">
               <h3 style="font-size:1.15rem; font-weight:800;">Education</h3>
-              <div class="edu-item">
-                <h4>MBA — Finance &amp; Marketing</h4>
-                <span>Completed 2020 · Strategic financial analysis, commercial modeling &amp; go-to-market alignment</span>
-              </div>
-              <div class="edu-item">
-                <h4>B.Com. (Bachelor of Commerce)</h4>
-                <span>Completed 2018 · Accounting, business operations &amp; quantitative foundations</span>
-              </div>
+              <div id="educationList"></div>
             </div>
           </div>
         </div>
@@ -509,9 +486,14 @@
 
       <section class="section">
         <div class="container">
-          <div class="filter-bar reveal" role="group" aria-label="Filter projects">
-            <span class="filter-label">Filter Projects:</span>
-            <div data-project-filter-pills class="filter-pills-wrap"></div>
+          <div class="filter-bar reveal" role="group" aria-label="Filter projects" style="justify-content:space-between;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+              <span class="filter-label">Filter Projects:</span>
+              <div data-project-filter-pills class="filter-pills-wrap"></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="openProjectManagerBtn">
+              + Manage / Edit Projects
+            </button>
           </div>
 
           <div class="projects-orbit-stage">
@@ -614,6 +596,103 @@
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </a>
+
+  <!-- ========================================================================
+       VISUAL PROJECT MANAGER MODAL (EDIT / ADD PROJECTS & EXPORT projects.json)
+       ======================================================================== -->
+  <div class="pm-modal-backdrop" id="projectManagerModal" aria-hidden="true">
+    <div class="pm-modal" role="dialog" aria-modal="true" aria-labelledby="pmModalTitle">
+      <div class="pm-modal-header">
+        <div>
+          <h2 id="pmModalTitle" style="font-size:1.2rem;">Project Manager</h2>
+          <p style="font-size:0.82rem; color:var(--text-muted);">Edit any existing project or add a new one, preview live, and download <code>portfolio-data.js</code>.</p>
+        </div>
+        <button type="button" class="copy-btn" id="closeProjectManagerBtn">Close ✕</button>
+      </div>
+
+      <div class="pm-toolbar">
+        <label for="pmProjectSelect" style="font-size:0.82rem; font-weight:700;">Select Project:</label>
+        <select id="pmProjectSelect" class="pm-input" style="max-width:340px;"></select>
+        <button type="button" class="btn btn-secondary btn-sm" id="pmNewProjectBtn">+ New Project</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="pmResetBtn" title="Reset to original file data">Reset</button>
+      </div>
+
+      <form id="pmForm" class="pm-form">
+        <div class="pm-form-grid">
+          <div>
+            <label class="pm-label" for="pmTitle">Project Title *</label>
+            <input type="text" id="pmTitle" class="pm-input" required />
+          </div>
+          <div>
+            <label class="pm-label" for="pmClient">Client *</label>
+            <input type="text" id="pmClient" class="pm-input" required />
+          </div>
+          <div>
+            <label class="pm-label" for="pmTimeline">Domain / Timeline</label>
+            <input type="text" id="pmTimeline" class="pm-input" />
+          </div>
+          <div>
+            <label class="pm-label" for="pmRole">Your Role</label>
+            <input type="text" id="pmRole" class="pm-input" />
+          </div>
+          <div>
+            <label class="pm-label" for="pmPercent">Achievement % (e.g. 45%)</label>
+            <input type="text" id="pmPercent" class="pm-input" />
+          </div>
+          <div>
+            <label class="pm-label" for="pmPercentLabel">Short Metric Label</label>
+            <input type="text" id="pmPercentLabel" class="pm-input" />
+          </div>
+        </div>
+
+        <div class="pm-form-grid">
+          <div>
+            <label class="pm-label" for="pmProblem">Business Problem</label>
+            <textarea id="pmProblem" class="pm-input pm-textarea"></textarea>
+          </div>
+          <div>
+            <label class="pm-label" for="pmApproach">Approach</label>
+            <textarea id="pmApproach" class="pm-input pm-textarea"></textarea>
+          </div>
+        </div>
+
+        <div class="pm-form-grid">
+          <div>
+            <label class="pm-label" for="pmOutcome">Measurable Outcome</label>
+            <input type="text" id="pmOutcome" class="pm-input" />
+          </div>
+          <div>
+            <label class="pm-label" for="pmTools">Tools (comma-separated)</label>
+            <input type="text" id="pmTools" class="pm-input" placeholder="Jira, Confluence, BPMN, basic SQL" />
+          </div>
+          <div>
+            <label class="pm-label" for="pmMethodologies">Methodologies (comma-separated)</label>
+            <input type="text" id="pmMethodologies" class="pm-input" placeholder="Agile, Scrum" />
+          </div>
+          <div>
+            <label class="pm-label" for="pmFramework">Framework (single)</label>
+            <select id="pmFramework" class="pm-input">
+              <option value="Scrum Board">Scrum Board</option>
+              <option value="Kanban Board">Kanban Board</option>
+            </select>
+          </div>
+          <div>
+            <label class="pm-label" for="pmStartYear">Start Year (e.g. 2024.0)</label>
+            <input type="number" step="0.1" min="2021" max="2026" id="pmStartYear" class="pm-input" value="2024.0" />
+          </div>
+          <div>
+            <label class="pm-label" for="pmEndYear">End Year (e.g. 2025.5)</label>
+            <input type="number" step="0.1" min="2021" max="2026" id="pmEndYear" class="pm-input" value="2025.5" />
+          </div>
+        </div>
+
+        <div class="pm-actions">
+          <button type="submit" class="btn btn-primary btn-sm">Save &amp; Preview Live</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="pmDownloadJsBtn">Download portfolio-data.js</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
 </body>
 </html>

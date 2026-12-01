@@ -53,7 +53,11 @@
     return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  const DEFAULT_PROJECTS = (typeof PORTFOLIO_DATA !== 'undefined' && PORTFOLIO_DATA.projects)
+    ? JSON.parse(JSON.stringify(PORTFOLIO_DATA.projects))
+    : [];
+
+  document.addEventListener('DOMContentLoaded', async () => {
     initTheme();
     initMobileMenu();
     initResumeLinks();
@@ -61,6 +65,8 @@
     initHeroCardAutoFlip();
     initCopyButtons();
     initBackToTop();
+
+    await loadProjectsSource();
 
     renderCurrentCompany();
     renderEChartsKpiCards();
@@ -70,6 +76,7 @@
     renderToolsGrid();
     renderDocumentationGrid();
     renderProjectsGrid();
+    initProjectManager();
     initSubpageRouter();
     initScrollReveal();
 
@@ -983,20 +990,43 @@
   }
 
   function renderCurrentCompany() {
-    if (typeof PORTFOLIO_DATA === 'undefined' || !PORTFOLIO_DATA.currentCompany) return;
+    if (typeof PORTFOLIO_DATA === 'undefined') return;
     const cc = PORTFOLIO_DATA.currentCompany;
     const heroEl = document.getElementById('currentCompanyHero');
-    const expEl = document.getElementById('currentCompanyExp');
+    const expListEl = document.getElementById('experienceList');
+    const eduListEl = document.getElementById('educationList');
 
-    if (heroEl) {
+    if (heroEl && cc) {
       heroEl.textContent = cc.name;
     }
-    if (expEl) {
-      expEl.innerHTML = `
-        <h4>${cc.role} — ${cc.name}</h4>
-        <div class="timeline-meta">${cc.tenure}</div>
-        <p>Currently driving Business Analysis, stakeholder alignment, and enterprise IT delivery initiatives.</p>
-      `;
+
+    if (expListEl) {
+      const currentHtml = cc ? `
+        <div class="timeline-item">
+          <h4>${cc.role} — ${cc.name}</h4>
+          <div class="timeline-meta">${cc.tenure}</div>
+          <p>${cc.summary || 'Currently driving Business Analysis, stakeholder alignment, and enterprise IT delivery initiatives.'}</p>
+        </div>
+      ` : '';
+
+      const expHtml = (PORTFOLIO_DATA.experience || []).map(item => `
+        <div class="timeline-item">
+          <h4>${item.title}</h4>
+          <div class="timeline-meta">${item.meta}</div>
+          <p>${item.summary}</p>
+        </div>
+      `).join('');
+
+      expListEl.innerHTML = currentHtml + expHtml;
+    }
+
+    if (eduListEl && PORTFOLIO_DATA.education) {
+      eduListEl.innerHTML = PORTFOLIO_DATA.education.map(edu => `
+        <div class="edu-item">
+          <h4>${edu.degree}</h4>
+          <span>${edu.details}</span>
+        </div>
+      `).join('');
     }
   }
 
@@ -1471,5 +1501,187 @@
     window.addEventListener('scroll', () => {
       backToTop.classList.toggle('visible', window.scrollY > 400);
     }, { passive: true });
+  }
+
+  /* ========================================================================
+     PROJECTS.JSON LOADER & VISUAL PROJECT MANAGER EDITOR
+     ======================================================================== */
+  async function loadProjectsSource() {
+    if (typeof PORTFOLIO_DATA === 'undefined') return;
+
+    const savedCustom = localStorage.getItem('ba_portfolio_custom_projects');
+    if (savedCustom) {
+      try {
+        const parsed = JSON.parse(savedCustom);
+        if (Array.isArray(parsed) && parsed.length) {
+          PORTFOLIO_DATA.projects = parsed;
+        }
+      } catch {
+        localStorage.removeItem('ba_portfolio_custom_projects');
+      }
+    }
+  }
+
+  function initProjectManager() {
+    const modal = document.getElementById('projectManagerModal');
+    const openBtn = document.getElementById('openProjectManagerBtn');
+    const closeBtn = document.getElementById('closeProjectManagerBtn');
+    const selectEl = document.getElementById('pmProjectSelect');
+    const newBtn = document.getElementById('pmNewProjectBtn');
+    const resetBtn = document.getElementById('pmResetBtn');
+    const form = document.getElementById('pmForm');
+    const dlJsBtn = document.getElementById('pmDownloadJsBtn');
+    if (!modal || !openBtn || !form || typeof PORTFOLIO_DATA === 'undefined') return;
+
+    let editingId = null;
+
+    const populateSelect = () => {
+      selectEl.innerHTML = PORTFOLIO_DATA.projects.map(p =>
+        `<option value="${p.id}">${p.title}${p.isPlaceholder ? ' (Placeholder)' : ''}</option>`
+      ).join('');
+    };
+
+    const fillForm = (project) => {
+      editingId = project ? project.id : null;
+      document.getElementById('pmTitle').value = project?.title || '';
+      document.getElementById('pmClient').value = project?.client || '';
+      document.getElementById('pmTimeline').value = project?.timeline || '';
+      document.getElementById('pmRole').value = project?.role || '';
+      document.getElementById('pmPercent').value = project?.achievementPercent || '';
+      document.getElementById('pmPercentLabel').value = project?.achievementLabel || '';
+      document.getElementById('pmProblem').value = project?.problem || '';
+      document.getElementById('pmApproach').value = project?.approach || '';
+      document.getElementById('pmOutcome').value = project?.outcome || '';
+      document.getElementById('pmTools').value = (project?.tools || []).join(', ');
+      document.getElementById('pmMethodologies').value = (project?.methodologies || ['Agile']).join(', ');
+      document.getElementById('pmFramework').value = (project?.frameworks && project.frameworks[0]) || 'Scrum Board';
+      document.getElementById('pmStartYear').value = project?.gantt?.startYear ?? 2024.0;
+      document.getElementById('pmEndYear').value = project?.gantt?.endYear ?? 2025.5;
+    };
+
+    const refreshAllViews = () => {
+      renderProjectFilters();
+      renderToolsGrid();
+      renderProjectsGrid();
+      renderGanttChart();
+      updateHeaderHighlights();
+    };
+
+    openBtn.addEventListener('click', () => {
+      populateSelect();
+      const current = PORTFOLIO_DATA.projects.find(p => p.id === state.focusedProjectId) || PORTFOLIO_DATA.projects[0];
+      if (current) {
+        selectEl.value = current.id;
+        fillForm(current);
+      }
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeBtn.click();
+    });
+
+    selectEl.addEventListener('change', () => {
+      const found = PORTFOLIO_DATA.projects.find(p => p.id === selectEl.value);
+      if (found) fillForm(found);
+    });
+
+    newBtn.addEventListener('click', () => {
+      fillForm(null);
+      document.getElementById('pmTitle').focus();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      localStorage.removeItem('ba_portfolio_custom_projects');
+      PORTFOLIO_DATA.projects = JSON.parse(JSON.stringify(DEFAULT_PROJECTS));
+      populateSelect();
+      if (PORTFOLIO_DATA.projects[0]) {
+        selectEl.value = PORTFOLIO_DATA.projects[0].id;
+        fillForm(PORTFOLIO_DATA.projects[0]);
+      }
+      refreshAllViews();
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('pmTitle').value.trim();
+      const client = document.getElementById('pmClient').value.trim();
+      if (!title || !client) return;
+
+      const splitCsv = (val) => val.split(',').map(s => s.trim()).filter(Boolean);
+      const startYear = parseFloat(document.getElementById('pmStartYear').value) || 2024.0;
+      const endYear = parseFloat(document.getElementById('pmEndYear').value) || 2025.5;
+      const startQ = Math.min(20, Math.max(1, Math.round((startYear - 2021) * 4) + 1));
+      const endQ = Math.min(20, Math.max(startQ, Math.round((endYear - 2021) * 4)));
+
+      const existing = editingId ? PORTFOLIO_DATA.projects.find(p => p.id === editingId) : null;
+      const newId = existing ? existing.id : `project-${Date.now()}`;
+
+      const updatedObj = {
+        id: newId,
+        title,
+        client,
+        timeline: document.getElementById('pmTimeline').value.trim() || 'Enterprise Initiative',
+        role: document.getElementById('pmRole').value.trim() || 'Business Analyst',
+        problem: document.getElementById('pmProblem').value.trim(),
+        approach: document.getElementById('pmApproach').value.trim(),
+        outcome: document.getElementById('pmOutcome').value.trim(),
+        achievementPercent: document.getElementById('pmPercent').value.trim() || '—',
+        achievementLabel: document.getElementById('pmPercentLabel').value.trim() || 'Key Outcome',
+        methodologies: splitCsv(document.getElementById('pmMethodologies').value),
+        frameworks: [document.getElementById('pmFramework').value],
+        tools: splitCsv(document.getElementById('pmTools').value),
+        visualSlot: existing?.visualSlot || 'Replaceable Graphic: Project Architecture / Flow',
+        isPlaceholder: false,
+        includeInCharts: existing?.includeInCharts ?? false,
+        chartMetric: existing?.chartMetric ?? null,
+        gantt: {
+          startYear,
+          endYear,
+          color: existing?.gantt?.color || 'blue',
+          deliverables: (existing?.gantt?.deliverables && existing.gantt.deliverables.length)
+            ? existing.gantt.deliverables
+            : [{ task: `${title} Delivery`, startQ, endQ }]
+        }
+      };
+
+      if (existing) {
+        const idx = PORTFOLIO_DATA.projects.findIndex(p => p.id === existing.id);
+        PORTFOLIO_DATA.projects[idx] = updatedObj;
+      } else {
+        PORTFOLIO_DATA.projects.push(updatedObj);
+      }
+
+      localStorage.setItem('ba_portfolio_custom_projects', JSON.stringify(PORTFOLIO_DATA.projects));
+      state.focusedProjectId = updatedObj.id;
+      populateSelect();
+      selectEl.value = updatedObj.id;
+      editingId = updatedObj.id;
+      refreshAllViews();
+      closeBtn.click();
+    });
+
+    const triggerDownload = (filename, content, mime) => {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    };
+
+    dlJsBtn.addEventListener('click', () => {
+      const content = `const PORTFOLIO_DATA = ${JSON.stringify(PORTFOLIO_DATA, null, 2)};\n`;
+      triggerDownload('portfolio-data.js', content, 'application/javascript');
+    });
   }
 })();

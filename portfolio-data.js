@@ -1,53 +1,84 @@
 /* ==========================================================================
-   MURTHY MEDURI — PORTFOLIO DATA FILE (EDIT ONLY THIS FILE TO UPDATE SITE)
+   MURTHY MEDURI — ALL-IN-ONE PORTFOLIO DATA (ONLY DATA FILE YOU NEED TO EDIT)
    ==========================================================================
-   Whenever you add or edit a project in `projects: [...]` below, all slides
-   and pages (Projects, Tools, Timeline, Gantt Chart, and Impact) update
-   automatically when you refresh index.html.
-
-   COPY-PASTE TEMPLATE FOR A NEW PROJECT:
-   {
-     id: 'unique-project-id',
-     title: 'Project Title',
-     client: 'Client Name',
-     timeline: 'Domain / Phase',
-     role: 'Your Role',
-     problem: 'Business problem...',
-     approach: 'Your approach...',
-     outcome: 'Measurable outcome...',
-     achievementPercent: '40%',
-     achievementLabel: 'Short Metric Label',
-     methodologies: ['Agile', 'Scrum'], // Agile, Scrum, Waterfall, SAFe
-     frameworks: ['Scrum Board'],       // Scrum Board, Kanban Board
-     tools: ['Jira', 'BPMN', 'basic SQL'],
-     visualSlot: 'Replaceable Graphic: ...',
-     isPlaceholder: false,
-     includeInCharts: false,
-     chartMetric: null, // Optional: { shortLabel: 'Metric', value: 40 }
-     gantt: {
-       startYear: 2024.0,
-       endYear: 2025.5,
-       color: 'blue', // 'blue', 'green', 'amber', 'cyan', or 'slate'
-       deliverables: [
-         { task: 'Discovery & BRD', startQ: 13, endQ: 15 },
-         { task: 'UAT & Rollout', startQ: 15, endQ: 18 }
-       ]
-     }
-   },
+   Edit ANY section below—Hero, About, Experience, Education, Contact, Links,
+   Resume, Current Company, Projects, Tools, or Documentation—and refresh
+   index.html to see your changes everywhere automatically.
    ========================================================================== */
 
 const PORTFOLIO_DATA = {
-  // 1. RESUME FILE PATH (Place PDF inside the ./resume/ folder)
+  // 1. RESUME FILE PATH
   resumePath: './resume/Murthy Meduri - 5 years.pdf',
 
-  // 2. CURRENT COMPANY (Displayed on Home Hero back card & Experience)
+  // 2. HERO, PROFILE PHOTO & ABOUT
+  profile: {
+    name: 'Murthy Meduri',
+    subtitle: 'Business Analyst · IT Transformation & PMO Governance',
+    photoPath: './images/Murthy%20Meduri.jpg.PNG',
+    heroTitleBefore: 'Turning complex enterprise workflows into',
+    heroTitleAccent: 'measurable',
+    heroTitleAfter: 'operational outcomes.',
+    heroLead: 'Hyderabad-based <strong>Business Analyst &amp; IT Transformation Specialist</strong> driving PMO governance, SaaS delivery, ERP integrations, and RPA workflow automation across global retail, supply chain, and banking engagements.',
+    coreSkills: [
+      'Requirements Engineering (BRD/FRD)',
+      'BPMN & Process Mapping',
+      'PMO Governance',
+      'SaaS & ERP Integration',
+      'UiPath RPA & OCR',
+      'Stakeholder Alignment'
+    ],
+    aboutHeading: 'About',
+    aboutText: 'With an MBA in Finance & Marketing and 5 years of hands-on delivery across 20+ enterprise clients, I bridge business strategy and technical execution—translating operational bottlenecks into clear requirements, streamlined BPMN workflows, and high-ROI automation.',
+    regions: ['US', 'UK', 'UAE', 'India']
+  },
+
+  // 3. CURRENT COMPANY
   currentCompany: {
     name: 'Turning Cloud Solutions Pvt Ltd',
     role: 'Business Analyst / IT Transformation',
-    tenure: 'Present · Hyderabad, India'
+    tenure: 'Present · Hyderabad, India',
+    summary: 'Currently driving Business Analysis, stakeholder alignment, and enterprise IT delivery initiatives.'
   },
 
-  // 3. HEADLINE CHART METRICS (4 Resume-Backed Outcomes — Labeled by Project)
+  // 4. EXPERIENCE TIMELINE (Add or edit roles here)
+  experience: [
+    {
+      title: 'Business Analyst & IT Transformation Specialist',
+      meta: '5 Years Experience · 20+ Enterprise Clients (US, UK, UAE & India)',
+      summary: 'Led end-to-end requirements engineering, PMO governance, ERP/SaaS integrations, and RPA workflow automation for retail, supply chain, and financial services clients.'
+    },
+    {
+      title: 'PMO Governance & Cross-Functional Delivery',
+      meta: 'Agile, Hybrid & Enterprise Rollouts',
+      summary: 'Partnered with senior stakeholders, product owners, and engineering teams to align roadmaps, manage RAID logs, standardize SOPs, and accelerate time-to-value.'
+    }
+  ],
+
+  // 5. EDUCATION (Add or edit degrees/certifications here)
+  education: [
+    {
+      degree: 'MBA — Finance & Marketing',
+      details: 'Completed 2020 · Strategic financial analysis, commercial modeling & go-to-market alignment'
+    },
+    {
+      degree: 'B.Com. (Bachelor of Commerce)',
+      details: 'Completed 2018 · Accounting, business operations & quantitative foundations'
+    }
+  ],
+
+  // 6. CONTACT & FOOTER PROFILE LINKS
+  contact: {
+    email: 's.r.ch.murthymeduri@gmail.com',
+    phone: '+91 9182326601',
+    location: 'Hyderabad, India (Global Remote & On-site)'
+  },
+
+  socialProfiles: [
+    { label: 'LinkedIn', url: 'https://linkedin.com/in/murthymeduri9533', icon: 'linkedin' },
+    { label: 'GitHub', url: 'https://github.com/murthymeduri9533-netizen', icon: 'github' }
+  ],
+
+  // 7. HEADLINE CHART METRICS (4 Resume-Backed Outcomes)
   chartMetrics: [
     {
       id: 'manual-replenishment',
@@ -79,7 +110,7 @@ const PORTFOLIO_DATA = {
     }
   ],
 
-  // 4. PROJECTS / USE CASES (SINGLE SOURCE OF TRUTH FOR ALL PAGES)
+  // 8. PROJECTS / USE CASES (Drives Projects, Tools, Side Circle & Timeline)
   projects: [
     {
       id: 'supplymint-saas',
@@ -246,7 +277,7 @@ const PORTFOLIO_DATA = {
     }
   ],
 
-  // 5. TOOLS SHOWCASE (12 Named Tools across 5 Categories)
+  // 9. TOOLS SHOWCASE
   toolCategories: [
     {
       category: 'Delivery & Project Management',
@@ -303,7 +334,7 @@ const PORTFOLIO_DATA = {
     }
   ],
 
-  // 6. DOCUMENTATION TOOLS & DELIVERABLES
+  // 10. DOCUMENTATION TOOLS & DELIVERABLES
   documentationArtifacts: [
     {
       title: 'Project Plan',
