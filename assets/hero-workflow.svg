@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" fill="none">
+  <rect width="640" height="160" rx="14" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+  <rect x="24" y="42" width="124" height="76" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="86" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">1. Discovery</text>
+  <text x="86" y="96" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Stakeholders &amp; BRD</text>
+
+  <path d="M154 80h26" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="186" y="42" width="124" height="76" rx="10" fill="#ffffff" stroke="#0d9488" stroke-width="2"/>
+  <text x="248" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">2. Modeling</text>
+  <text x="248" y="96" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">BPMN, Visio &amp; FRD</text>
+
+  <path d="M316 80h26" stroke="#0d9488" stroke-width="2"/>
+
+  <rect x="348" y="42" width="124" height="76" rx="10" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+  <text x="410" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">3. Delivery</text>
+  <text x="410" y="96" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#475569">Jira, ERP &amp; RPA</text>
+
+  <path d="M478 80h26" stroke="#4f46e5" stroke-width="2"/>
+
+  <rect x="510" y="42" width="106" height="76" rx="10" fill="#1d4ed8"/>
+  <text x="563" y="75" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff">4. Impact</text>
+  <text x="563" y="96" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#dbeafe">UAT &amp; KPIs</text>
+</svg>

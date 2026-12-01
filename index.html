@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Murthy Meduri — Business Analyst with 5 years of experience in IT transformation, PMO governance, ERP integrations, and SaaS/RPA automation across 20+ enterprise clients." />
+  <title>Murthy Meduri — Business Analyst | IT Transformation &amp; Automation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Montserrat:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Apache ECharts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js" defer></script>
+  <!-- Single-Source Data File (Edit portfolio-data.js to update all pages) -->
+  <script src="./portfolio-data.js" defer></script>
+  <script src="./js/app.js" defer></script>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & SUB-PAGE NAVIGATION + THEME SWITCHER
+       ======================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Portfolio Home">
+        <span style="font-family:var(--font-display); font-size:1.2rem; letter-spacing:0.04em;">Portfolio</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="active">Home</a></li>
+          <li><a href="#gantt">Timeline</a></li>
+          <li><a href="#impact">Impact</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#documentation">Documentation</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="Color theme selector">
+          <button type="button" class="theme-btn" data-theme-value="light" aria-pressed="true" title="Light theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <span class="theme-btn-label">Light</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme-value="dark" aria-pressed="false" title="Dark theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+            <span class="theme-btn-label">Dark</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme-value="high-contrast" aria-pressed="false" title="High-contrast theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span class="theme-btn-label">Contrast</span>
+          </button>
+        </div>
+
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#gantt">5-Year Gantt Timeline</a></li>
+      <li><a href="#impact">Impact &amp; Analytics</a></li>
+      <li><a href="#tools">Tools Showcase</a></li>
+      <li><a href="#projects">Projects &amp; Use Cases</a></li>
+      <li><a href="#documentation">Documentation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <main id="top">
+    <!-- ======================================================================
+         SUB-PAGE 1: HOME (HERO, PROFILE IMAGE, ABOUT, ECHARTS KPIs, EXPERIENCE & CONTACT)
+         ====================================================================== -->
+    <div class="subpage active" data-page="home">
+      <section class="hero">
+        <div class="container container--wide hero-grid">
+          <div class="hero-text-col">
+            <h1 class="hero-title">
+              Turning complex enterprise workflows into <span class="serif-accent">measurable</span> operational outcomes.
+            </h1>
+
+            <p class="hero-lead">
+              Hyderabad-based <strong>Business Analyst &amp; IT Transformation Specialist</strong> driving PMO governance, SaaS delivery, ERP integrations, and RPA workflow automation across global retail, supply chain, and banking engagements.
+            </p>
+
+            <div class="hero-skills" aria-label="Core Business Analysis Skills">
+              <span class="skill-pill skill-pill--highlight">Requirements Engineering (BRD/FRD)</span>
+              <span class="skill-pill skill-pill--highlight">BPMN &amp; Process Mapping</span>
+              <span class="skill-pill skill-pill--highlight">PMO Governance</span>
+              <span class="skill-pill skill-pill--highlight">SaaS &amp; ERP Integration</span>
+              <span class="skill-pill skill-pill--highlight">UiPath RPA &amp; OCR</span>
+              <span class="skill-pill skill-pill--highlight">Stakeholder Alignment</span>
+            </div>
+
+            <div class="hero-ctas">
+              <a href="mailto:s.r.ch.murthymeduri@gmail.com?subject=Business%20Analyst%20Opportunity%20%E2%80%94%20Murthy%20Meduri" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                Get in Touch
+              </a>
+
+              <a href="./resume/Murthy%20Meduri%20-%205%20years.pdf" download="Murthy Meduri - 5 years.pdf" data-resume-link class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download Resume (PDF)
+              </a>
+            </div>
+
+            <div class="about-box">
+              <h2>About</h2>
+              <p>
+                With an MBA in Finance &amp; Marketing and 5 years of hands-on delivery across 20+ enterprise clients, I bridge business strategy and technical execution—translating operational bottlenecks into clear requirements, streamlined BPMN workflows, and high-ROI automation.
+              </p>
+            </div>
+          </div>
+
+          <aside class="hero-panel flip-card hero-flip-card" id="heroProfileCard" aria-label="Murthy Meduri Profile">
+            <div class="card-bg-watermark" aria-hidden="true">5+</div>
+            <div class="flip-card-inner">
+              <!-- FRONT FACE: Profile Photo + Animated Floating Icons -->
+              <div class="flip-card-face flip-card-front hero-flip-front">
+                <div class="profile-stage">
+                  <div class="profile-ring">
+                    <img
+                      src="./images/Murthy%20Meduri.jpg.JPG"
+                      onerror="this.onerror=null;this.src='./images/profile-placeholder.JPG';"
+                      alt="Murthy Meduri — Business Analyst"
+                      class="profile-photo"
+                    />
+                  </div>
+
+                  <div class="float-icon float-icon--1" title="Process Mapping &amp; BPMN" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="6" height="6" rx="1"></rect>
+                      <rect x="15" y="15" width="6" height="6" rx="1"></rect>
+                      <path d="M9 6h4a2 2 0 0 1 2 2v7"></path>
+                    </svg>
+                  </div>
+                  <div class="float-icon float-icon--2" title="Data &amp; KPI Analytics" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 3v18h18"></path>
+                      <path d="m19 9-5 5-4-4-3 3"></path>
+                    </svg>
+                  </div>
+                  <div class="float-icon float-icon--3" title="RPA &amp; SaaS Automation" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                  </div>
+                  <div class="float-icon float-icon--4" title="BRD, FRD &amp; Governance" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="8" y1="13" x2="16" y2="13"></line>
+                    </svg>
+                  </div>
+                </div>
+
+                <strong style="font-size:1.15rem; margin-bottom:4px;">Murthy Meduri</strong>
+                <p class="profile-caption" style="margin-bottom:8px;">
+                  Business Analyst · IT Transformation &amp; PMO Governance
+                </p>
+                <div class="flip-hint">Auto-rotating to Current Details · Click to flip</div>
+              </div>
+
+              <!-- BACK FACE: Current Company, Current Location, Client & Regions -->
+              <div class="flip-card-face flip-card-back hero-flip-back">
+                <span class="section-eyebrow" style="margin-bottom:6px;">Current Snapshot</span>
+                <div class="hero-back-list">
+                  <div class="hero-back-item">
+                    <strong>Current Company</strong>
+                    <span id="currentCompanyHero">Current Company (Placeholder)</span>
+                  </div>
+                  <div class="hero-back-item">
+                    <strong>Current Location</strong>
+                    <span>Hyderabad, India (Global Remote &amp; On-site)</span>
+                  </div>
+                  <div class="hero-back-item">
+                    <strong>Enterprise Clients &amp; Regions</strong>
+                    <span>20+ Enterprise Clients across <strong>US, UK, UAE &amp; India</strong></span>
+                  </div>
+                </div>
+                <div class="profile-meta-pills" style="margin-top:6px;">
+                  <span class="skill-pill">US</span>
+                  <span class="skill-pill">UK</span>
+                  <span class="skill-pill">UAE</span>
+                  <span class="skill-pill">India</span>
+                </div>
+                <div class="flip-hint" style="margin-top:4px;">Click card to view profile photo</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="background" class="section section--alt">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">Experience &amp; Credentials</span>
+            <h2 class="section-title">Experience &amp; Education</h2>
+            <p class="section-subtitle">
+              Combining business, finance, and marketing foundations with hands-on IT transformation and PMO governance across four global regions.
+            </p>
+          </div>
+
+          <div class="profile-grid">
+            <div class="card-surface reveal">
+              <h3 style="font-size:1.15rem; font-weight:800;">Professional Experience</h3>
+              <div class="timeline-list">
+                <div class="timeline-item" id="currentCompanyExp"></div>
+                <div class="timeline-item">
+                  <h4>Business Analyst &amp; IT Transformation Specialist</h4>
+                  <div class="timeline-meta">5 Years Experience · 20+ Enterprise Clients (US, UK, UAE &amp; India)</div>
+                  <p>
+                    Led end-to-end requirements engineering, PMO governance, ERP/SaaS integrations, and RPA workflow automation for retail, supply chain, and financial services clients.
+                  </p>
+                </div>
+                <div class="timeline-item">
+                  <h4>PMO Governance &amp; Cross-Functional Delivery</h4>
+                  <div class="timeline-meta">Agile, Hybrid &amp; Enterprise Rollouts</div>
+                  <p>
+                    Partnered with senior stakeholders, product owners, and engineering teams to align roadmaps, manage RAID logs, standardize SOPs, and accelerate time-to-value.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-surface reveal">
+              <h3 style="font-size:1.15rem; font-weight:800;">Education</h3>
+              <div class="edu-item">
+                <h4>MBA — Finance &amp; Marketing</h4>
+                <span>Completed 2020 · Strategic financial analysis, commercial modeling &amp; go-to-market alignment</span>
+              </div>
+              <div class="edu-item">
+                <h4>B.Com. (Bachelor of Commerce)</h4>
+                <span>Completed 2018 · Accounting, business operations &amp; quantitative foundations</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-eyebrow">Direct Contact</span>
+            <h2 class="section-title">Let's Discuss Your Next Initiative</h2>
+            <p class="section-subtitle">
+              Available for Business Analyst roles, IT transformation consulting, and enterprise PMO/automation engagements.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="card-surface reveal">
+              <h3 style="font-size:1.12rem; font-weight:800;">Contact Information</h3>
+              <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:6px;">
+                Reach out directly via email or phone. Professional profile links are available in the footer below.
+              </p>
+
+              <div class="contact-methods">
+                <div class="contact-row">
+                  <div class="contact-row-left">
+                    <div class="contact-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="contact-label">Email</div>
+                      <a href="mailto:s.r.ch.murthymeduri@gmail.com" class="contact-value">s.r.ch.murthymeduri@gmail.com</a>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-btn" data-copy="s.r.ch.murthymeduri@gmail.com">Copy</button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-row-left">
+                    <div class="contact-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="contact-label">Phone</div>
+                      <a href="tel:+919182326601" class="contact-value">+91 9182326601</a>
+                    </div>
+                  </div>
+                  <button type="button" class="copy-btn" data-copy="+91 9182326601">Copy</button>
+                </div>
+
+                <div class="contact-row">
+                  <div class="contact-row-left">
+                    <div class="contact-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="contact-label">Location</div>
+                      <span class="contact-value">Hyderabad, India (Global Remote &amp; On-site)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-surface reveal quick-actions-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <h3 style="font-size:1.12rem; font-weight:800; margin-bottom:10px;">Quick Actions</h3>
+                <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:20px;">
+                  Jump to any portfolio section below, send an email inquiry, or download my full PDF resume.
+                </p>
+                <div class="quick-actions-btns">
+                  <a href="mailto:s.r.ch.murthymeduri@gmail.com?subject=Interview%20%2F%20Consulting%20Inquiry%20%E2%80%94%20Murthy%20Meduri" class="btn btn-primary quick-action-btn">
+                    Send Email Inquiry
+                  </a>
+                  <a href="./resume/Murthy%20Meduri%20-%205%20years.pdf" download data-resume-link class="btn btn-secondary quick-action-btn">
+                    Download Resume (PDF)
+                  </a>
+                </div>
+              </div>
+
+              <div class="quick-subpages" aria-label="Quick navigation to sub-pages">
+                <a href="#gantt" class="filter-pill quick-subpage-pill">Timeline →</a>
+                <a href="#impact" class="filter-pill quick-subpage-pill">Impact →</a>
+                <a href="#tools" class="filter-pill quick-subpage-pill">Tools →</a>
+                <a href="#projects" class="filter-pill quick-subpage-pill">Projects →</a>
+                <a href="#documentation" class="filter-pill quick-subpage-pill">Documentation →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SUB-PAGE 2: IMPACT & ANALYTICS (APACHE ECHARTS)
+         ====================================================================== -->
+    <div class="subpage" data-page="impact">
+      <section class="page-hero">
+        <div class="container">
+          <span class="section-eyebrow">Data Visualization</span>
+          <h1 class="section-title">Quantified Business Impact</h1>
+          <p class="section-subtitle">
+            Apache ECharts KPI cards and comparative analytics powered exclusively by the four core delivery metrics. Placeholder projects remain excluded unless explicitly opted in.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="charts-grid">
+            <article class="chart-card reveal">
+              <div class="chart-card-header">
+                <div>
+                  <h3>Effort &amp; Risk Eliminated (%)</h3>
+                  <p>Percentage of manual effort or false-positive alerts removed per project</p>
+                </div>
+                <span class="panel-badge">Impact Saved</span>
+              </div>
+              <div id="impactBarChart" class="chart-canvas-wrap" aria-label="Bar chart of effort and risk eliminated per project"></div>
+              <div class="chart-footnote">
+                <span>Higher bars = greater operational effort or false-alert volume eliminated.</span>
+              </div>
+            </article>
+
+            <article class="chart-card reveal">
+              <div class="chart-card-header">
+                <div>
+                  <h3>Before vs. After Workload (%)</h3>
+                  <p>100% manual baseline vs. remaining workload after transformation</p>
+                </div>
+                <span class="panel-badge">Remaining Effort</span>
+              </div>
+              <div id="effortComparisonChart" class="chart-canvas-wrap" aria-label="Grouped bar chart comparing 100% before baseline against remaining after workload"></div>
+              <div class="chart-footnote">
+                <span>Shorter green bars = less manual effort left after go-live (100% minus reduction).</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SUB-PAGE 2B: 5-YEAR GANTT CHART TIMELINE
+         ====================================================================== -->
+    <div class="subpage" data-page="gantt">
+      <section class="page-hero gantt-page-hero">
+        <div class="container container--wide">
+          <span class="section-eyebrow">5-Year Delivery Roadmap</span>
+          <h1 class="section-title">5-Year Project Gantt Timeline</h1>
+          <p class="section-subtitle">
+            Animated 5-year timeline across enterprise SaaS, ERP, RPA, and banking transformation engagements. Click any Gantt bar or milestone card to inspect that project.
+          </p>
+        </div>
+      </section>
+
+      <section class="section gantt-section">
+        <div class="container container--wide">
+          <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:14px;">
+            <span class="filter-label">Select a Project to View Its Timeline:</span>
+            <button type="button" class="filter-pill active" id="ganttShowAllBtn">All Projects</button>
+          </div>
+
+          <div class="gantt-milestones-grid reveal" id="ganttMilestonesGrid"></div>
+
+          <article class="chart-card gantt-card reveal">
+            <div class="chart-card-header">
+              <div>
+                <h3 id="ganttChartTitle">5-Year Engagement Timeline (2021 – 2026)</h3>
+                <p>Select any project card above to filter its deliverable timeline below</p>
+              </div>
+              <span class="panel-badge">Animated Gantt</span>
+            </div>
+            <div id="ganttChart" class="gantt-chart-wrap" aria-label="5-year project Gantt chart"></div>
+            <div class="chart-footnote">
+              <span>Tip: Click a project card above to isolate its timeline, or click a Gantt row to open its full case study.</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SUB-PAGE 3: TOOLS SHOWCASE
+         ====================================================================== -->
+    <div class="subpage" data-page="tools">
+      <section class="page-hero">
+        <div class="container">
+          <span class="section-eyebrow">Technical &amp; Governance Stack</span>
+          <h1 class="section-title">Tools Showcase by Capability</h1>
+          <p class="section-subtitle">
+            Filter by project to see which tools were applied, or click any tool to see the matching engagements.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="filter-bar reveal" role="group" aria-label="Filter tools by project">
+            <span class="filter-label">Filter by Project:</span>
+            <div data-project-filter-pills class="filter-pills-wrap"></div>
+          </div>
+
+          <div class="tools-categories reveal" id="toolsGrid"></div>
+
+          <div class="tool-selection-banner" id="toolSelectionBanner" role="status">
+            <div>
+              <strong id="selectedToolTitle">Tool Selected</strong>
+              <span id="selectedToolDesc" style="margin-left:8px; color:var(--text-secondary); font-size:0.9rem;"></span>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              <a href="#projects" class="btn btn-primary btn-sm">Open Projects Sub-Page</a>
+              <button type="button" class="btn btn-secondary btn-sm" id="clearToolFilterBtn">Clear Selection</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SUB-PAGE 4: PROJECTS & USE CASES
+         ====================================================================== -->
+    <div class="subpage" data-page="projects">
+      <section class="page-hero">
+        <div class="container">
+          <span class="section-eyebrow">Selected Engagements</span>
+          <h1 class="section-title">Use Cases &amp; Project Highlights</h1>
+          <p class="section-subtitle">
+            Selected highlights from 5 years of enterprise delivery. Each card outlines the business problem, role, approach, and measurable outcome. Placeholder entries are clearly marked for future expansion.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="filter-bar reveal" role="group" aria-label="Filter projects">
+            <span class="filter-label">Filter Projects:</span>
+            <div data-project-filter-pills class="filter-pills-wrap"></div>
+          </div>
+
+          <div class="projects-orbit-stage">
+            <div class="projects-orbit-main">
+              <div class="orbit-circle-bg" aria-hidden="true"></div>
+              <div id="projectsGrid"></div>
+            </div>
+            <aside class="tools-orbit-panel" id="projectToolsOrbit" aria-label="Tools used in selected project"></aside>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SUB-PAGE 5: DOCUMENTATION & DELIVERABLES (AFTER PROJECTS)
+         ====================================================================== -->
+    <div class="subpage" data-page="documentation">
+      <section class="page-hero">
+        <div class="container">
+          <span class="section-eyebrow">Requirements &amp; Governance Artifacts</span>
+          <h1 class="section-title">Documentation &amp; BA Deliverables</h1>
+          <p class="section-subtitle">
+            Structured artifacts that bridge strategy, business operations, and engineering execution—ensuring traceability from discovery through UAT.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="visual-slot-preview reveal" style="margin-bottom: 28px;">
+            <img src="./assets/ba-artifacts-preview.svg" alt="Preview of BRD/FRD traceability, BPMN swimlane map, and wireframe/RAID log artifacts" />
+            <span class="visual-slot-caption">
+              Replaceable Visual Slot: <code>assets/ba-artifacts-preview.svg</code> (swap with redacted BRD/BPMN/wireframe screenshots).
+            </span>
+          </div>
+
+          <div class="docs-grid reveal" id="documentationGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ======================================================================
+         SUB-PAGE 6: FULL PROJECT DETAIL VIEW (OPENED WHEN CLICKING CENTER CARD)
+         ====================================================================== -->
+    <div class="subpage" data-page="project-detail">
+      <section class="page-hero">
+        <div class="container">
+          <div style="margin-bottom:14px;">
+            <a href="#projects" class="btn btn-secondary btn-sm">← Back to Projects</a>
+          </div>
+          <span class="section-eyebrow">Full Project Case Study</span>
+          <h1 class="section-title" id="projectDetailTitle">Project Details</h1>
+          <p class="section-subtitle" id="projectDetailSubtitle"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div id="projectDetailContainer"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER (PROFILE HYPERLINKS DISPLAYED ONLY HERE)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-size:0.98rem;">Murthy Meduri</strong>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-top:2px;">
+          Business Analyst · IT Transformation, PMO Governance &amp; SaaS Automation · Hyderabad, India
+        </p>
+      </div>
+
+      <nav class="footer-profiles" aria-label="Professional Profiles">
+        <a href="https://linkedin.com/in/murthymeduri9533" target="_blank" rel="noopener noreferrer" class="profile-link">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          LinkedIn
+        </a>
+
+        <a href="#github-placeholder" class="profile-link placeholder-link" title="Placeholder: Add your GitHub URL">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+          GitHub (Placeholder)
+        </a>
+
+        <a href="#behance-placeholder" class="profile-link placeholder-link" title="Placeholder: Add your Behance or Process Portfolio URL">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <path d="M7 15V9h3a2 2 0 0 1 0 4H7"></path>
+            <path d="M10 13a2 2 0 0 1 0 4H7"></path>
+            <path d="M15 13h4"></path>
+          </svg>
+          Behance (Placeholder)
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <a href="#top" id="backToTopBtn" class="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </a>
+
+</body>
+</html>

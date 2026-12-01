@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 140" fill="none">
+  <rect width="720" height="140" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="6 4"/>
+  <rect x="24" y="24" width="200" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="40" y="50" font-family="monospace" font-size="11" font-weight="700" fill="#1d4ed8">BRD / FRD TRACEABILITY</text>
+  <line x1="40" y1="64" x2="200" y2="64" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="40" y="76" width="140" height="8" rx="4" fill="#cbd5e1"/>
+  <rect x="40" y="92" width="110" height="8" rx="4" fill="#e2e8f0"/>
+
+  <rect x="260" y="24" width="200" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="276" y="50" font-family="monospace" font-size="11" font-weight="700" fill="#0d9488">BPMN SWIMLANE MAP</text>
+  <rect x="276" y="64" width="46" height="28" rx="4" fill="#ccfbf1" stroke="#0d9488"/>
+  <path d="M326 78h22" stroke="#0d9488" stroke-width="2"/>
+  <rect x="352" y="64" width="46" height="28" rx="4" fill="#dbeafe" stroke="#1d4ed8"/>
+  <path d="M402 78h22" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="436" cy="78" r="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+
+  <rect x="496" y="24" width="200" height="92" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="512" y="50" font-family="monospace" font-size="11" font-weight="700" fill="#4f46e5">WIREFRAME &amp; RAID LOG</text>
+  <rect x="512" y="64" width="168" height="14" rx="3" fill="#e0e7ff"/>
+  <rect x="512" y="84" width="80" height="18" rx="3" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="600" y="84" width="80" height="18" rx="3" fill="#dcfce7" stroke="#16a34a"/>
+</svg>
