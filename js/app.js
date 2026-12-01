@@ -252,7 +252,7 @@
       if (!img.naturalWidth || !img.naturalHeight) return;
       // Portrait photos focus upper-center (face/head); landscape/square center evenly
       const isPortrait = img.naturalHeight > img.naturalWidth;
-      img.style.objectPosition = isPortrait ? '50% 20%' : '50% 50%';
+      img.style.objectPosition = isPortrait ? '46% 18%' : '50% 50%';
     };
 
     if (img.complete) {
