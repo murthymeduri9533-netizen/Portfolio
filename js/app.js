@@ -1081,7 +1081,11 @@
               </div>
             </div>
 
-            <div class="flip-hint">Hover to pause flow · Click card to open full project</div>
+            <div class="center-card-controls">
+              <button type="button" class="center-ctrl-btn" data-toggle-flow>Pause Flow</button>
+              <button type="button" class="center-ctrl-btn" data-flip-center>Flip to %</button>
+              <button type="button" class="center-ctrl-btn" data-open-detail>Full View →</button>
+            </div>
           </div>
 
           <div class="flip-card-face flip-card-back">
@@ -1092,7 +1096,10 @@
             <p style="font-size:0.88rem; color:var(--text-primary); font-weight:600; max-width:300px;">
               ${project.outcome}
             </p>
-            <div class="flip-hint">Click card to open full project</div>
+            <div class="center-card-controls" style="border-top:none; padding-top:2px;">
+              <button type="button" class="center-ctrl-btn" data-flip-center>Flip Back</button>
+              <button type="button" class="center-ctrl-btn" data-open-detail>Full View →</button>
+            </div>
           </div>
         </div>
       </article>
@@ -1131,7 +1138,7 @@
       <div class="projects-satellite-ring" aria-label="Orbiting projects">${satellitesHtml}</div>
     `;
 
-    // Center card click redirects to full-project big card view (#project-detail)
+    // Center card controls (Pause/Resume Flow, Manual Flip) & click to open full project
     const centerCard = grid.querySelector('.flip-card.is-center');
     if (centerCard) {
       centerCard.style.cursor = 'pointer';
@@ -1139,6 +1146,31 @@
         state.focusedProjectId = centerProject.id;
         renderProjectDetail(centerProject.id);
         window.location.hash = '#project-detail';
+      });
+
+      const flowBtn = centerCard.querySelector('[data-toggle-flow]');
+      if (flowBtn) {
+        flowBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const paused = centerCard.classList.toggle('is-flow-paused');
+          flowBtn.textContent = paused ? 'Resume Flow' : 'Pause Flow';
+        });
+      }
+
+      centerCard.querySelectorAll('[data-flip-center]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          centerCard.classList.toggle('is-flipped');
+        });
+      });
+
+      centerCard.querySelectorAll('[data-open-detail]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.focusedProjectId = centerProject.id;
+          renderProjectDetail(centerProject.id);
+          window.location.hash = '#project-detail';
+        });
       });
     }
 

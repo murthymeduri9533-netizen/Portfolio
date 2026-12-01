@@ -2171,6 +2171,37 @@ img {
   color: #000000;
 }
 
+.flip-card.is-center.is-flow-paused .center-flow-track {
+  animation-play-state: paused;
+}
+
+.center-card-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.center-ctrl-btn {
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+}
+
+.center-ctrl-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
 .flip-hint {
   font-family: var(--font-mono);
   font-size: 0.7rem;
