@@ -40,6 +40,7 @@
     flipIntervalId: null,
     centerFlipTimeoutId: null,
     kpiColorIntervalId: null,
+    pieAnimIntervalId: null,
     charts: { bar: null, comparison: null, gantt: null },
     echartsInstances: []
   };
@@ -214,6 +215,10 @@
     if (state.kpiColorIntervalId) {
       clearInterval(state.kpiColorIntervalId);
       state.kpiColorIntervalId = null;
+    }
+    if (state.pieAnimIntervalId) {
+      clearInterval(state.pieAnimIntervalId);
+      state.pieAnimIntervalId = null;
     }
     state.echartsInstances.forEach(inst => {
       if (inst && !inst.isDisposed()) inst.dispose();
@@ -487,72 +492,107 @@
     const barChart = echarts.init(barEl);
     barChart.setOption({
       tooltip: {
-        trigger: 'axis',
-        formatter: (params) => {
-          const p = params[0];
+        trigger: 'item',
+        formatter: (p) => {
           const m = activeMetrics[p.dataIndex];
-          return `<strong>${m.label}</strong><br/>Reduction: ${m.value}%<br/>Source: ${m.sourceProject}`;
+          return `<strong>${m.sourceProject}</strong><br/>${m.label}: <strong>${m.value}%</strong>`;
         }
       },
-      grid: { left: 46, right: 18, top: 20, bottom: 48 },
-      xAxis: {
-        type: 'category',
-        data: labels,
-        axisLabel: { color: textColor, interval: 0, lineHeight: 15 },
-        axisLine: { lineStyle: { color: gridColor } }
-      },
-      yAxis: {
-        type: 'value',
-        max: 100,
-        axisLabel: { color: textColor, formatter: '{value}%' },
-        splitLine: { lineStyle: { color: gridColor } }
+      legend: {
+        bottom: 0,
+        itemWidth: 10,
+        itemHeight: 10,
+        textStyle: { color: textColor, fontSize: 11 }
       },
       series: [{
-        type: 'bar',
-        barMaxWidth: 44,
-        data: values.map((val, i) => ({
-          value: val,
-          itemStyle: { color: colors[i % colors.length], borderRadius: [8, 8, 0, 0] }
+        name: 'Effort & Risk Eliminated',
+        type: 'pie',
+        radius: ['35%', '55%'],
+        center: ['50%', '42%'],
+        avoidLabelOverlap: true,
+        animationType: 'scale',
+        animationEasing: 'elasticOut',
+        animationDuration: 1300,
+        animationDelay: (idx) => idx * 180,
+        emphasis: {
+          scale: true,
+          scaleSize: 8
+        },
+        itemStyle: { borderRadius: 8, borderColor: getThemeVar('--bg-surface'), borderWidth: 2 },
+        labelLine: { length: 10, length2: 8 },
+        label: {
+          color: textColor,
+          fontSize: 11,
+          formatter: (p) => `${p.name}: ${p.value}%`
+        },
+        data: activeMetrics.map((m, i) => ({
+          name: m.shortLabel.replace('\n', ' '),
+          value: m.value,
+          itemStyle: { color: colors[i % colors.length] }
         }))
       }]
     });
 
     const compChart = echarts.init(compEl);
     compChart.setOption({
-      tooltip: { trigger: 'axis' },
-      legend: { textStyle: { color: textColor }, top: 0 },
-      grid: { left: 46, right: 18, top: 38, bottom: 48 },
-      xAxis: {
-        type: 'category',
-        data: labels,
-        axisLabel: { color: textColor, interval: 0, lineHeight: 15 },
-        axisLine: { lineStyle: { color: gridColor } }
-      },
-      yAxis: {
-        type: 'value',
-        max: 100,
-        axisLabel: { color: textColor, formatter: '{value}%' },
-        splitLine: { lineStyle: { color: gridColor } }
-      },
-      series: [
-        {
-          name: 'Baseline Effort (100%)',
-          type: 'bar',
-          barMaxWidth: 28,
-          data: values.map(() => 100),
-          itemStyle: { color: baselineColor, borderRadius: [6, 6, 0, 0] }
-        },
-        {
-          name: 'Remaining Post-Transformation (%)',
-          type: 'bar',
-          barMaxWidth: 28,
-          data: remaining,
-          itemStyle: { color: colors[1], borderRadius: [6, 6, 0, 0] }
+      tooltip: {
+        trigger: 'item',
+        formatter: (p) => {
+          const m = activeMetrics[p.dataIndex];
+          return `<strong>${m.sourceProject}</strong><br/>Remaining Workload: <strong>${p.value}%</strong> (Reduced ${m.value}%)`;
         }
-      ]
+      },
+      legend: {
+        bottom: 0,
+        itemWidth: 10,
+        itemHeight: 10,
+        textStyle: { color: textColor, fontSize: 11 }
+      },
+      series: [{
+        name: 'Remaining Workload',
+        type: 'pie',
+        radius: '55%',
+        center: ['50%', '42%'],
+        avoidLabelOverlap: true,
+        animationType: 'scale',
+        animationEasing: 'elasticOut',
+        animationDuration: 1300,
+        animationDelay: (idx) => idx * 180,
+        emphasis: {
+          scale: true,
+          scaleSize: 8
+        },
+        itemStyle: { borderRadius: 6, borderColor: getThemeVar('--bg-surface'), borderWidth: 2 },
+        labelLine: { length: 10, length2: 8 },
+        label: {
+          color: textColor,
+          fontSize: 11,
+          formatter: (p) => `${p.name}: ${p.value}%`
+        },
+        data: activeMetrics.map((m, i) => ({
+          name: m.shortLabel.replace('\n', ' '),
+          value: remaining[i],
+          itemStyle: { color: colors[i % colors.length] }
+        }))
+      }]
     });
 
     state.echartsInstances.push(barChart, compChart);
+
+    // Subtle continuous slice spotlight animation when not hovered
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && activeMetrics.length) {
+      let activeIdx = 0;
+      if (state.pieAnimIntervalId) clearInterval(state.pieAnimIntervalId);
+      state.pieAnimIntervalId = setInterval(() => {
+        const prevIdx = (activeIdx - 1 + activeMetrics.length) % activeMetrics.length;
+        [barChart, compChart].forEach(ch => {
+          if (ch.isDisposed()) return;
+          ch.dispatchAction({ type: 'downplay', seriesIndex: 0, dataIndex: prevIdx });
+          ch.dispatchAction({ type: 'highlight', seriesIndex: 0, dataIndex: activeIdx });
+        });
+        activeIdx = (activeIdx + 1) % activeMetrics.length;
+      }, 2400);
+    }
   }
 
   /* ========================================================================
@@ -605,13 +645,21 @@
       showAllBtn.classList.toggle('active', state.ganttSelectedProject === 'all');
     }
 
+    const formatYearQuarter = (decimalYear) => {
+      const yr = Math.floor(decimalYear);
+      const frac = decimalYear - yr;
+      const q = Math.min(4, Math.max(1, Math.floor(frac * 4) + 1));
+      return `Q${q} ${yr}`;
+    };
+
     if (milestonesEl) {
       milestonesEl.innerHTML = items.map(item => {
         const spanPct = Math.min(100, Math.round(((item.endYear - item.startYear) / 5) * 100));
         const isSelected = state.ganttSelectedProject === item.projectId;
+        const rangeLabel = `${formatYearQuarter(item.startYear)} – ${formatYearQuarter(item.endYear)}`;
         return `
           <article class="gantt-milestone-card ${item.isPlaceholder ? 'is-placeholder' : ''} ${isSelected ? 'is-selected' : ''}" data-gantt-project="${item.projectId}">
-            <span class="gantt-years-badge">${item.startYear.toFixed(1)} – ${item.endYear.toFixed(1)}</span>
+            <span class="gantt-years-badge">${rangeLabel}</span>
             <h3 style="font-size:0.95rem; margin-bottom:4px;">${item.label}</h3>
             <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:4px;">${item.phase}</p>
             <p style="font-size:0.8rem; font-weight:700; color:var(--accent-primary);">${item.outcome}</p>
